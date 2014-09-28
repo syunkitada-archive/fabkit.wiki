@@ -25,7 +25,7 @@ chef_server_url  "https://192.168.33.10"
 client_key       "#{HOME}/.chef/#{USER}.pem"
 validation_key   "#{HOME}/.chef/chef-validator.pem"
 ```
-最期に、knifeコマンドが実行できることを確認できたら完了です。
+最後に、knifeコマンドが実行できることを確認できたら完了です。
 ```
 $ knife user list
 admin
