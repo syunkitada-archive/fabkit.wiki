@@ -5,7 +5,7 @@
 * Fabric==1.10.0 (開発で利用しています、他のVersionでも利用できるかもしれない)
 * chefdk-0.2.2-1 (オプション、Chefを利用する場合、他のVersionでも利用できるかもしれない）
 
-## Setup
+## セットアップ
 ``` bash
 # install fabric
 $ sudo pip install fabric
