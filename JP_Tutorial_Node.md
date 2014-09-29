@@ -1,4 +1,4 @@
-# Tutorial
+# Tutorial Node
 
 chefricでは、セットアップ対象のサーバをノード(node)と呼び、  
 はじめに、セットアップ対象のノードを定義する必要があります。
