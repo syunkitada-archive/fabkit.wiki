@@ -1,5 +1,10 @@
 # Getting started
 
+## 動作環境
+* CentOS (開発で利用しています、他のLinuxでも利用できるかもしれない）
+* Fabric==1.10.0 (開発で利用しています、他のVersionでも利用できるかもしれない)
+* chefdk-0.2.2-1 (オプション、Chefを利用する場合、他のVersionでも利用できるかもしれない）
+
 ## Setup
 ``` bash
 # install fabric
