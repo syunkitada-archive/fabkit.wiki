@@ -10,5 +10,6 @@ chefは、冪等性を保証したセットアップには向いていますが�
 
 ## 目次
 1. [Getting started](/syunkitada/chefric/wiki/JP_GettingStarted)
-2. [Tutorial](/syunkitada/chefric/wiki/JP_Tutorial)
-3. リファレンス
+2. [Tutorial Node](/syunkitada/chefric/wiki/JP_Tutorial_Node)
+3. [Tutorial Cook](/syunkitada/chefric/wiki/JP_Tutorial_Cook)
+4. [Tutorial Chef](/syunkitada/chefric/wiki/JP_Tutorial_Node)
