@@ -1,8 +1,9 @@
 # Tutorial Chef
 
-## bootstrap
-まずは通常のchefサーバ同様nodeを追加する必要があります。
-```
+## ノードのbootstrap
+### コマンド: fab chefnode:bootstrap,[host_pattern],[chef_option]
+まずは通常のchefサーバと同様、ノードのセットアップをする必要があります。
+``` bash
 $ fab chefnode:bootstrap,localhost
 [localhost] Executing task 'chefnode'
 ['localhost']
@@ -46,12 +47,19 @@ localhost Chef Client finished, 0/0 resources updated in 8.560067279 seconds
 
 Done.
 
+# 続いて、knifeコマンドにてrecipeを追加しておきます
 $ knife node run_list add localhost "recipe[helloworld]"
 localhost:
   run_list: recipe[helloworld]
 ```
 
-$ fab chefnode
+## ノードの一覧表示
+### コマンド: chefnode:[host_pattern]
+chefnodeで、chef-serverに登録されたノードを一覧表示します。  
+注意として、[host_pattern]はknifeコマンドの検索（ knife search node name:[host_pattern] ）で利用されるものです。  
+``` bash
+# chef-serverに登録した鯖
+$ fab chefnode:*
 [localhost] Executing task 'chefnode'
 ---------------------------------------
 hostname  run_list
@@ -59,22 +67,24 @@ hostname  run_list
 localhost [u'recipe[helloworld]']
 
 Done.
+```
 
+## Cookbookの作成
 ```
 $ mkdir cookbooks
 
 # create sample cookbook
 $ knife cookbook create helloworld -o cookbooks
-
-
 $ echo 'log "Hello World"' >> cookbooks/helloworld/recipes/default.rb
 
 $ knife cookbook upload helloworld -o cookbooks/
 ```
 
-
+## Cookbookの適用
+### コマンド: chefnode:[host_pattern] cook
+chefnodeで指定したノードでchef-clientを実行します。
 ```
-$ fab chefnode cook
+$ fab chefnode:localhost cook
 [localhost] Executing task 'chefnode'
 ---------------------------------------
 hostname  run_list
