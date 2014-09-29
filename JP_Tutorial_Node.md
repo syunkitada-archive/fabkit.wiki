@@ -110,15 +110,15 @@ localhost []
 
 Edit above nodes.
 Enter key: fab_run_list
-Enter value: [helloworld.hello]
+Enter value: ["helloworld.hello"]]
 ---------------------------------------
 hostname  fab_run_list
 ---------------------------------------
-localhost [helloworld.hello]
+localhost ["helloworld.hello"]]
 
 Done.
 ```
-上記の例では、fab_run_listと呼ばれるキーに [helloworld.hello]を設定しています。  
+上記の例では、fab_run_listと呼ばれるキーに ["helloworld.hello"]を設定しています。  
 fab_run_listとは、このノードが実行するfabscriptのリストです。  
 fabscriptとは、このノードをセットアップするためのユーザスクリプトで、詳細については後で説明します。
 
@@ -147,7 +147,7 @@ $ fab node
 ----------------------------------------
 hostname   fab_run_list
 ----------------------------------------
-localhost  [helloworld.hello]
+localhost  ["helloworld.hello"]]
 localhost0 []
 localhost1 []
 localhost2 []
@@ -178,7 +178,7 @@ $ fab node:localhost,v
 -------------------------------------------------------------------------------------
 host_info     : localhost() ssh:
 uptime        :
-fab_run_list  : [helloworld.hello]
+fab_run_list  : ["helloworld.hello"]
 last_fabcooks : []
 last_check    :
 -------------------------------------------------------------------------------------
@@ -202,7 +202,7 @@ $ fab node
 ---------------------------------------
 hostname  fab_run_list
 ---------------------------------------
-localhost [helloworld.hello]
+localhost ["helloworld.hello"]
 
 Done.
 ```
