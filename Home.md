@@ -14,5 +14,5 @@ fabkitでは、これらの問題を解決するため、fabricベースでの�
 ## 目次
 1. [Getting started](/syunkitada/chefric/wiki/JP_GettingStarted)
 2. [Tutorial Node](/syunkitada/chefric/wiki/JP_Tutorial_Node)
-3. [Tutorial Cook](/syunkitada/chefric/wiki/JP_Tutorial_Cook)
+3. [Tutorial Setup](/syunkitada/chefric/wiki/JP_Tutorial_Setup)
 4. [Tutorial Chef](/syunkitada/chefric/wiki/JP_Tutorial_Chef)
