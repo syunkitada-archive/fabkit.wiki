@@ -142,31 +142,58 @@ fabkitでchefを利用する場合は、間接的にknifeコマンドを叩い�
 開発環境ではchef-serverは、opensource版の11系を利用しています。  
 https://www.chef.io/download-open-source-chef-server-11/ からパッケージをダウンロードしてインストールします。
 
+``` bash
+$ sudo yum install chef-server-11.1.6-1.el6.x86_64.rpm
+$ sudo chef-server-ctl reconfigure
+$ sudo chef-server-ctl status
+run: bookshelf: (pid 8378) 380s; run: log: (pid 8377) 380s
+run: chef-expander: (pid 8350) 386s; run: log: (pid 8349) 386s
+run: chef-server-webui: (pid 8524) 358s; run: log: (pid 8523) 358s
+run: chef-solr: (pid 8318) 388s; run: log: (pid 8317) 388s
+run: erchef: (pid 8564) 345s; run: log: (pid 8413) 374s
+run: nginx: (pid 8825) 77s; run: log: (pid 8547) 347s
+run: postgresql: (pid 8161) 399s; run: log: (pid 8160) 399s
+run: rabbitmq: (pid 7917) 415s; run: log: (pid 7916) 415s
+```
 
 ### chef-dkのインストール
+事前にchef-serverからユーザ登録をすませ、証明書を発行してもらいます。（秘密鍵の方をコピーしておく）
+
 https://downloads.getchef.com/chef-dk/ からパッケージをダウンロードしてインストールします。
+``` bash
+$ sudo yum install chefdk-0.3.5-1.x86_64.rpm
+```
 
-続いて、knifeコマンドを利用するためには、chef-serverへのユーザ登録と証明書の設定が必要です。
+続いて、knifeコマンドでChefサーバにアクセスするための設定ファイルを配置します。
+``` bash
+# 設定ファイルは、~/.chefにすべて入れます
+# knifeコマンドはカレントディレクトリに.chefがある場合はそれを読み込み、そうでない場合は~/.chefを読み込みます
+$ mkdir ~/.chef
 
-1. chef-serverからユーザ登録をすませ、証明書を発行してもらいます。
-2. ~/.chefディレクトリを作成し、その中に以下のファイルを配置します。  
-  * chef-validator.pem  
-    chef-serverの/etc/chef-server/ に保存されているのをコピーしてきます。
-  * [user name].pem  
-    ユーザ登録した際に発行された証明書です。
-  * knife.rb  
-    以下のように、chef-validator.pem, [user name].pem, chef-serverのパスを記載した設定ファイルです。
-``` ruby
+# Chefサーバに格納されている証明書（chef-validator)をコピーしてくる
+$ sudo cp /etc/chef-server/chef-validator.pem ~/.chef/
+$ sudo chown owner:owner ~/.chef/chef-validator.pem
+
+# 利用するアカウントの秘密鍵を[user].pemで保存する（WebUIのアカウント作成時に表示されたもの）
+$ vim ~/.chef/`whoami`.pem
+
+# ChefサーバのURL、アカウント名、認証に利用するファイルパスの情報をknife.rbに追記する
+$ vim ~/.chef/knife.rb
+# for chef-server
 USER = ENV["USER"]
 HOME = ENV["HOME"]
+CHEFREPO_DIR = "~/chef-repo"
+
 node_name        USER
-chef_server_url  "https://192.168.33.10"
+chef_server_url  "https://[chef server hostname]"
 client_key       "#{HOME}/.chef/#{USER}.pem"
 validation_key   "#{HOME}/.chef/chef-validator.pem"
-```
-最後に、knifeコマンドが実行できることを確認できたら完了です。
-```
+cookbook_path    ["#{CHEFREPO_DIR}/cookbooks"]
+
+
+# knifeコマンドが使えたらOK
+# knifeコマンドはカレントディレクトリの.chef/knife.rbを参照するので、chef-repo/で行います
 $ knife user list
 admin
 hoge
-```    
+```
