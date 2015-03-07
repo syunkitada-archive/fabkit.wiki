@@ -6,9 +6,7 @@ Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や�
 
 ## 開発動機
 現在よく知られているデプロイツールとしてchefやansibleがあるが、基本的にファイルの配置やパッケージのインストールする分には良いが自由度が少ない。
-一方で、fabricというツールがあるが、こちらはプログラムの制限は少なく自由なセットアップができるが、ノードやChefのCookbookみたいなセットアップスクリプトの管理機能が弱い。
-
-fabkitは、fabricにノードやスクリプトの管理機能を追加し、冪等性を保証するライブラリを提供する。
+一方で、fabricというツールがあるが、こちらはプログラムの制限が少なく自由にセットアップできるが、chefやansibleにあるノードやセットアップスクリプトの管理機能がない。fabkitは、fabricにこれらの機能を追加するために作成している。
 
 ## Resources
 1. [Getting started](/fabrickit/fabkit/tree/master/docs/JP_GettingStarted)
