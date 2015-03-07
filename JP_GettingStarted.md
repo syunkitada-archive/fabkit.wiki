@@ -9,52 +9,32 @@
 ## セットアップ
 ``` bash
 # セットアップファイル保存用のリポジトリを作成します
-$ mkdir fabkit_repo
-$ cd fabkit_repo
+$ mkdir fabkit-repo && cd fabkit-repo
 
 # fabkitをfabfileとしてダウンロードします
-$ git clone https://github.com/syunkitada/fabkit.git fabfile
+$ git clone https://github.com/fabrickit/fabkit.git fabfile
 
 # 設定ファイルをexamplesからコピーしてくる
-$ cp -r fabfile/examples/fabfile.ini fabfile/examples/.gitignore ./
+$ cp -r fabfile/examples/fabfile.ini
 
 # install requirements
 $ sudo pip install -r fabfile/requirements.txt
 
+$ ls
+fabfile/  fabfile.ini
 
 # 最初のfabコマンドを実行
-# fabコマンド実行時に必要なディレクトリがない場合にそれらを作成する必要があるため、プロンプトにyを入力して作成しましょう。
+# fabコマンド実行時に必要なディレクトリがない場合は、自動作成されます。
 $ fab -l
-
-"/home/owner/fabkit_repo/storage" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/storage" is created.
-
-"/home/owner/fabkit_repo/databag" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/databag" is created.
-
-"/home/owner/fabkit_repo/storage/log" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/storage/log" is created.
-
-"/home/owner/fabkit_repo/storage/tmp" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/storage/tmp" is created.
-
-"/home/owner/fabkit_repo/nodes" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/nodes" is created.
-
-"/home/owner/fabkit_repo/fabscript" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/fabscript" is created.
-"/home/owner/fabkit_repo/fabscript/__init__.py is created."
-
-"/home/owner/fabkit_repo/fablib" is not exists.
-Do you want to create? (y/n) y
-"/home/owner/fabkit_repo/fablib" is created.
-"/home/owner/fabkit_repo/fablib/__init__.py is created."
+"/home/owner/fabkit-repo/storage" is created.
+"/home/owner/fabkit-repo/databag" is created.
+"/home/owner/fabkit-repo/storage/log" is created.
+"/home/owner/fabkit-repo/storage/tmp" is created.
+"/home/owner/fabkit-repo/nodes" is created.
+"/home/owner/fabkit-repo/fabscript" is created.
+"/home/owner/fabkit-repo/fabscript/__init__.py is created."
+"/home/owner/fabkit-repo/fablib" is created.
+"/home/owner/fabkit-repo/fablib/__init__.py is created."
 Available commands:
 
     check    Run task function that begins with check of fabscript.
@@ -64,8 +44,14 @@ Available commands:
     node     Load node and cluster from yaml files in node_dir.
     setup    Run task function that begins with setup of fabscript.
     test     Test tasks.
+
+
+# リポジトリはgitで管理することを推奨しています
+$ cp fabfile/examples/.gitignore ./
+$ git init
 ```
 以上で、基本的なセットアップは完了です。
+
 
 ## WebAppのセットアップ（オプション）
 fabkitでは、ローカルにサーバを立ててセットアップの実行結果をWeb上から閲覧することができます。  
@@ -73,10 +59,8 @@ WebAppが提供するのは閲覧機能だけで、ここからのセットア�
 ``` bash
 # WebAppは、Djangoを利用しています。まずは、DBを初期化します。
 # また、superuserはWebからのログインに必要なので初期化時に作成してください。
-$ ./fabfile/examples/syncdb.sh
-+ pushd fabfile/core/webapp
-~/fabkit_repo/fabfile/core/webapp ~/fabkit_repo
-+ ./manage.py syncdb
+$ cd fabfile/core/webapp/
+$ ./manage.py syncdb
 Creating tables ...
 Creating table django_admin_log
 Creating table auth_permission
@@ -105,18 +89,9 @@ Installed 0 object(s) from 0 fixture(s)
 ~/fabkit_repo
 
 # テストサーバの起動
-# Webサーバは、基本的にセットアップ結果を閲覧するために利用されます。
-$ ./fabfile/examples/runserver.sh
-+ pushd fabfile/core/webapp
-~/fabkit_repo/fabfile/core/webapp ~/fabkit_repo
-++ hostname
-+ ./manage.py runserver dev01.vagrant.mydns.jp:8888
-Validating models...
+$ ./fabfile/examples/runserver.sh `hostname`:8080
 
-0 errors found
-January 12, 2015 - 16:51:09
-Django version 1.6.8, using settings 'appconf.settings'
-Starting development server at http://dev01.vagrant.mydns.jp:8888/
-Quit the server with CONTROL-C.
+# 実際のサーバ運用ではDjangoのドキュメントにもあるとおりに、apacheなどで利用してください。
+# 現在、中央サーバとなるものはないので、管理者が個々にローカルにサーバを立てて運用することを想定しています。
 ```
 以上で、WebAppのセットアップは完了です。
