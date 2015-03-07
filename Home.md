@@ -9,7 +9,7 @@ Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や�
 一方で、fabricというツールがあるが、こちらはプログラムの制限が少なく自由にセットアップできるが、chefやansibleにあるノードやセットアップスクリプトの管理機能がない。fabkitは、fabricにこれらの機能を追加するために作成しています。
 
 ## Resources
-1. [Getting started](/fabrickit/fabkit/tree/master/docs/JP_GettingStarted)
+1. [JP_Getting started](/fabrickit/fabkit/wiki/JP_GettingStarted)
 2. [JP_Tutorial](/fabrickit/fabkit/wiki/JP_Tutorial)
 
 ## Tasks
