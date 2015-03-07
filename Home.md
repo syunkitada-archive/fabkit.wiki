@@ -1,23 +1,24 @@
-# Fabric
-
-## 注意
-現在、fabkitは度重なる仕様変更で、このドキュメントはほとんどあてになりません。
-また、現在絶賛開発中のためベータ版すらありませんので、今の段階で使用する場合は注意してください。
-3月末までにはドキュメント整備完了してベータ版としてリリースしたい！
+# Fabkit
 
 ## はじめに
-Fabkitは、fabricをベースにしたデプロイ・マネージメントツールです。  
-Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や、冪等性の保証したライブラリの提供を実現します。
+Fabkit(fabric kit)は、fabricをベースにしたデプロイ・マネージメント用のツールキットです。  
+Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や、冪等性の保証したライブラリの提供をします。
 
 ## 開発動機
-現在よく知られているデプロイツールとしてchefがある。しかしchefは、冪等性を保証したセットアップには向いているが、制限が強く扱いづらい場面も多い。そのためか、大部分はchefでセットアップできても結局は手作業でのセットアップやメンテが発生してしまう場合が多い。また、各ノードにクライアントパッケージをインストールする手間もあり導入が少し面倒である。
+現在よく知られているデプロイツールとしてchefやansibleがあるが、基本的にファイルの配置やパッケージのインストールする分には良いが自由度が少ない。
+一方で、fabricというツールがあるが、こちらはプログラムの制限は少なく自由なセットアップができが、冪等性の保証はプログラマーに任されるし、ノードやCookbookなどのセットアップスクリプトの管理機能が弱い。
 
-一方でfabricというツールがあるが、こちらはプログラムの制限は少なくshellスクリプトのようにセットアッププログラムを書くことができるが、制限がない分、冪等性の保証はプログラマーに任される。また、chefのようなノードの管理機能もない。
+fabkitは、fabricにノードやスクリプトの管理機能を追加し、冪等性を保証するライブラリを提供する。
 
-fabkitでは、これらの問題を解決するため、fabricベースでの、ノードやスクリプトの管理機能や、冪等性を保証するライブラリの提供を目指している。
+## Resources
+1. [Getting started](/fabrickit/fabkit/tree/master/docs/JP_GettingStarted)
+2. [JP_Tutorial](/fabrickit/fabkit/wiki/JP_Tutorial)
 
-## 目次
-1. [Getting started](/syunkitada/chefric/wiki/JP_GettingStarted)
-2. [Tutorial Node](/syunkitada/chefric/wiki/JP_Tutorial_Node)
-3. [Tutorial Setup](/syunkitada/chefric/wiki/JP_Tutorial_Setup)
-4. [Tutorial Chef](/syunkitada/chefric/wiki/JP_Tutorial_Chef)
+## Tasks
+* [node](/fabrickit/fabkit/tree/master/docs/node.md)
+* [setup](/fabrickit/fabkit/tree/master/docs/setup.md)
+* [check](/fabrickit/fabkit/tree/master/docs/check.md)
+* [manage](/fabrickit/fabkit/tree/master/docs/manage.md)
+* [databag](/fabrickit/fabkit/tree/master/docs/databag.md)
+* [doc](/fabrickit/fabkit/tree/master/docs/doc.md)
+* [test](/fabrickit/fabkit/tree/master/docs/test.md)
