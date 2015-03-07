@@ -62,18 +62,7 @@ WebAppが提供するのは閲覧機能だけで、ここからのセットア�
 $ cd fabfile/core/webapp/
 $ ./manage.py syncdb
 Creating tables ...
-Creating table django_admin_log
-Creating table auth_permission
-Creating table auth_group_permissions
-Creating table auth_group
-Creating table auth_user_groups
-Creating table auth_user_user_permissions
-Creating table auth_user
-Creating table django_content_type
-Creating table django_session
-Creating table node_nodecluster
-Creating table node_node
-Creating table fabscript_fabscript
+...
 
 You just installed Django's auth system, which means you don't have any superusers defined.
 Would you like to create one now? (yes/no): yes
@@ -85,8 +74,6 @@ Superuser created successfully.
 Installing custom SQL ...
 Installing indexes ...
 Installed 0 object(s) from 0 fixture(s)
-+ popd
-~/fabkit_repo
 
 # テストサーバの起動
 $ ./fabfile/examples/runserver.sh `hostname`:8080
