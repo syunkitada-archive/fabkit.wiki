@@ -19,7 +19,7 @@ node_map:
 ## Create fabscript
 fabscript is python module.
 fabscript registered in the node's fabruns, and run during setup.
-```
+``` bash
 # create helloworld/hello fabscript.
 $ mkdir fabscript/helloworld
 $ touch fabscript/helloworld/__init__.py
@@ -34,7 +34,7 @@ def setup():
 ```
 
 ## setup nodes
-```
+``` bash
 # show nodes in cluster
 $ fab node:cluster1/
 [localhost] Executing task 'node'
