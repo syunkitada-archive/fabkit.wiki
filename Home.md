@@ -1,7 +1,7 @@
 # Fabkit
 
 ## Overview
-Fabkit (fabric kit) is deploy-management kit, and this is fabfile of fabric.
+Fabkit (fabric kit) is deploy-management kit, and this is fabfile of fabric.  
 Fabkit management node, fabscript, and provide library for setup.
 
 ## Purpose
