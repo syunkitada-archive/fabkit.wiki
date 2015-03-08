@@ -33,7 +33,7 @@ def setup():
     print env.cluster['msg']
 ```
 
-## setup nodes
+## Setup nodes
 ``` bash
 # show nodes in cluster
 $ fab node:cluster1/
