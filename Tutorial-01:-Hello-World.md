@@ -1,12 +1,12 @@
-# Tutrial1: Hello World
+# Tutrial 01: Hello World
 
 ## Define cluster and define node
 Nodes and variables are managed in yaml files for each cluster.
 ``` bash
-# cluster is directory.
+# Cluster is directory.
 $ mkdir nodes/cluster1
 
-# create yaml files for define nodes and variables.
+# Create yaml files for define nodes and variables.
 $ vim nodes/cluster1/data.yml
 msg: hello world
 node_map:
@@ -20,7 +20,7 @@ node_map:
 fabscript is python module.
 fabscript registered in the node's fabruns, and run during setup.
 ``` bash
-# create helloworld/hello fabscript.
+# Create helloworld/hello fabscript.
 $ mkdir fabscript/helloworld
 $ touch fabscript/helloworld/__init__.py
 $ sudo vim fabscript/helloworld/hello.py
@@ -35,7 +35,7 @@ def setup():
 
 ## Setup nodes
 ``` bash
-# show nodes in cluster
+# Show nodes in cluster
 $ fab node:cluster1/
 [localhost] Executing task 'node'
 ---------------------------------------------------------
@@ -45,7 +45,7 @@ cluster1 localhost helloworld/hello: 0 > 0
 
 Done.
 
-# setup nodes
+# Setup nodes
 $ fab node:cluster1/ setup
 [localhost] Executing task 'node'
 ---------------------------------------------------------
