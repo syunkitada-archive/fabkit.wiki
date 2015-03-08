@@ -9,8 +9,8 @@ There is a chef and ansible as the current well-known deploy tool. These are eno
 On the other hand, fabric is weak that manage node and variables and script to setup. Fabkit has been developed to complement these weaknesses.
 
 ## Resources
-1. [JP_Getting started](/fabrickit/fabkit/wiki/JP_GettingStarted)
-2. [Tutorial1: Hello World](/fabrickit/fabkit/wiki/Tutorial1:-Hello-World)
+1. [Tutorial 00: Getting started](/fabrickit/fabkit/wiki/Tutorial-00:-Getting-started)
+2. [Tutorial 01: Hello World](/fabrickit/fabkit/wiki/Tutorial-01:-Hello-World)
 
 ## Tasks
 * [node](/fabrickit/fabkit/tree/master/docs/node.md)
