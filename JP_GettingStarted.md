@@ -80,5 +80,21 @@ $ ./fabfile/examples/runserver.sh `hostname`:8080
 
 # 実際のサーバ運用ではDjangoのドキュメントにもあるとおりに、apacheなどで利用してください。
 # 現在、中央サーバとなるものはないので、管理者が個々にローカルにサーバを立てて運用することを想定しています。
+
+# Setup apache
+$ sudo yum install httpd mod_wsgi -y
+
+$ sudo mkdir -p /opt/fabkit/repo
+$ sudo ln -s $HOME/fabkit-repo /opt/fabkit/repo/$USER
+$ sudo chmod 701 $HOME
+$ sudo chown -R apache:apache db.sqlite3
+
+$ sudo cp fabfile/examples/httpd_vhost.conf /etc/httpd/conf.d/
+$ sudo cp fabfile/examples/fabkit.wsgi /opt/fabkit/repo/owner/
+$ sudo vim /etc/httpd/conf.d/
+... change path, and etc..
+$ sudo vim /opt/fabkit/repo/owner/fabkit.wsgi
+... change path, and etc..
+$ sudo service httpd restart
 ```
 以上で、WebAppのセットアップは完了です。
