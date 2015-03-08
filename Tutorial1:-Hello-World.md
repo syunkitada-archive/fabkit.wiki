@@ -1,29 +1,41 @@
 # Tutrial1: Hello World
 
-## helloworld
-```
+## Define cluster and define node
+Nodes and variables are managed in yaml files for each cluster.
+``` bash
+# cluster is directory.
 $ mkdir nodes/cluster1
 
+# create yaml files for define nodes and variables.
 $ vim nodes/cluster1/data.yml
+msg: hello world
 node_map:
   helloworld:
     hosts:
       - localhost
     fabruns: [helloworld/hello]
+```
 
+## Create fabscript
+fabscript is python module.
+fabscript registered in the node's fabruns, and run during setup.
+```
+# create helloworld/hello fabscript.
 $ mkdir fabscript/helloworld
 $ touch fabscript/helloworld/__init__.py
 $ sudo vim fabscript/helloworld/hello.py
----------------------------------------------------------
-from fabkit import task, run
+from fabkit import task, run, env
 
 
 @task
 def setup():
     run('hostname')
-    print 'helloworld'
----------------------------------------------------------
+    print env.cluster['msg']
+```
 
+## setup nodes
+```
+# show nodes in cluster
 $ fab node:cluster1/
 [localhost] Executing task 'node'
 ---------------------------------------------------------
@@ -33,7 +45,7 @@ cluster1 localhost helloworld/hello: 0 > 0
 
 Done.
 
-
+# setup nodes
 $ fab node:cluster1/ setup
 [localhost] Executing task 'node'
 ---------------------------------------------------------
