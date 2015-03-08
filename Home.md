@@ -10,7 +10,7 @@ Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や�
 
 ## Resources
 1. [JP_Getting started](/fabrickit/fabkit/wiki/JP_GettingStarted)
-2. [JP_Tutorial](/fabrickit/fabkit/wiki/JP_Tutorial)
+2. [Tutorial1: Hello World](/fabrickit/fabkit/wiki/Tutorial1:-Hello-World)
 
 ## Tasks
 * [node](/fabrickit/fabkit/tree/master/docs/node.md)
