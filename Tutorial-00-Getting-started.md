@@ -1,30 +1,28 @@
 # Getting started
 
-## 動作環境
-* Python 2.6, 2.7 の実行環境
-  * 開発は、Windowsで行っており、Centosでも簡単な実行テストを行っています。
-  * 上記以外のOSでは実行テストはしていませんがFabricの動作する環境なら、おそらく利用できます。
-  * Python3系でも動くかもしれない。
+## Environment
+* Python 2.6, 2.7 (If the environment that works of Fabric, perhaps you can use Fabkit.)
+* Development environment is Windows 7. And simple test in Cent OS.
 
-## セットアップ
+## Setup
 ``` bash
-# セットアップファイル保存用のリポジトリを作成します
+# Make repository directory for setup.
 $ mkdir fabkit-repo && cd fabkit-repo
 
-# fabkitをfabfileとしてダウンロードします
+# Clone fabkit as fabfile
 $ git clone https://github.com/fabrickit/fabkit.git fabfile
 
-# 設定ファイルをexamplesからコピーしてくる
+# Copy setting file from examples directory
 $ cp -r fabfile/examples/fabfile.ini
 
-# install requirements
+# Install requirement packages
 $ sudo pip install -r fabfile/requirements.txt
 
 $ ls
 fabfile/  fabfile.ini
 
-# 最初のfabコマンドを実行
-# fabコマンド実行時に必要なディレクトリがない場合は、自動作成されます。
+# Run first fab
+# if there are not the required directory, these are automatically created.
 $ fab -l
 "/home/owner/fabkit-repo/storage" is created.
 "/home/owner/fabkit-repo/databag" is created.
@@ -45,20 +43,15 @@ Available commands:
     setup    Run task function that begins with setup of fabscript.
     test     Test tasks.
 
-
-# リポジトリはgitで管理することを推奨しています
-$ cp fabfile/examples/.gitignore ./
-$ git init
 ```
-以上で、基本的なセットアップは完了です。
+End to setup.
 
 
-## WebAppのセットアップ（オプション）
-fabkitでは、ローカルにサーバを立ててセットアップの実行結果をWeb上から閲覧することができます。  
-WebAppが提供するのは閲覧機能だけで、ここからのセットアップは行えません。
+## Setup WebApp (Option)
+WebApp provide browsing results of setup.  
+This is using Django.
 ``` bash
-# WebAppは、Djangoを利用しています。まずは、DBを初期化します。
-# また、superuserはWebからのログインに必要なので初期化時に作成してください。
+# Sync db, and you should create superuser to login webapp.
 $ cd fabfile/core/webapp/
 $ ./manage.py syncdb
 Creating tables ...
@@ -75,13 +68,10 @@ Installing custom SQL ...
 Installing indexes ...
 Installed 0 object(s) from 0 fixture(s)
 
-# テストサーバの起動
+# Run development server
 $ ./fabfile/examples/runserver.sh `hostname`:8080
 
-# 実際のサーバ運用ではDjangoのドキュメントにもあるとおりに、apacheなどで利用してください。
-# 現在、中央サーバとなるものはないので、管理者が個々にローカルにサーバを立てて運用することを想定しています。
-
-# Setup apache
+# Run apache server (example centos)
 $ sudo yum install httpd mod_wsgi -y
 
 $ sudo mkdir -p /opt/fabkit/repo
@@ -97,4 +87,4 @@ $ sudo vim /opt/fabkit/repo/owner/fabkit.wsgi
 ... change path, and etc..
 $ sudo service httpd restart
 ```
-以上で、WebAppのセットアップは完了です。
+End to setup webapp.
