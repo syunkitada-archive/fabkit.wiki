@@ -1,12 +1,12 @@
 # Fabkit
 
-## はじめに
-Fabkit(fabric kit)は、fabricをベースにしたデプロイ・マネージメント用のツールキットです。  
-Fabkitの実態はfabfileで、fabricでのノード・スクリプト管理や、冪等性の保証したライブラリの提供をします。
+## Overview
+Fabkit (fabric kit) is deploy-management kit, and this is fabfile of fabric.
+Fabkit management node, fabscript, and provide library for setup.
 
-## 開発動機
-現在よく知られているデプロイツールとしてchefやansibleがあるが、基本的にファイルの配置やパッケージのインストールする分には良いが自由度が少ない。
-一方で、fabricというツールがあるが、こちらはプログラムの制限が少なく自由にセットアップできるが、chefやansibleにあるノードやセットアップスクリプトの管理機能がない。fabkitは、fabricにこれらの機能を追加するために作成しています。
+## Purpose
+There is a chef and ansible as the current well-known deploy tool. These are enough to install package and deploy files, but They can not be freely setup such as fabric.
+On the other hand, fabric is weak that manage node and variables and script to setup. Fabkit has been developed to complement these weaknesses.
 
 ## Resources
 1. [JP_Getting started](/fabrickit/fabkit/wiki/JP_GettingStarted)
