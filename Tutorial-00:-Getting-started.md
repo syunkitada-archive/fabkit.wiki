@@ -13,7 +13,7 @@ $ mkdir fabkit-repo && cd fabkit-repo
 $ git clone https://github.com/fabrickit/fabkit.git fabfile
 
 # Copy setting file from examples directory
-$ cp -r fabfile/examples/fabfile.ini
+$ cp fabfile/examples/fabfile.ini ./
 
 # Install requirement packages
 $ sudo pip install -r fabfile/requirements.txt
