@@ -18,6 +18,12 @@ $ cp fabfile/examples/fabfile.ini ./
 # Install requirement packages
 $ sudo pip install -r fabfile/requirements.txt
 
+# Install expect if centos
+$ sudo yum install expect
+
+# Install expect if ubuntu
+$ sudo apt-get install expect
+
 $ ls
 fabfile/  fabfile.ini
 
