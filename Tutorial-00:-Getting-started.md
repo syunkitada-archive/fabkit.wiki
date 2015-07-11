@@ -61,36 +61,9 @@ This is using Django.
 $ cd fabfile/core/webapp/
 $ ./manage.py syncdb
 Creating tables ...
+
+# Run webserver
+$ fab runserver
+[localhost] Executing task 'runserver'
+(4148) wsgi starting up on http://0.0.0.0:8080/
 ...
-
-You just installed Django's auth system, which means you don't have any superusers defined.
-Would you like to create one now? (yes/no): yes
-Username (leave blank to use 'hoge'):
-Email address:
-Password:
-Password (again):
-Superuser created successfully.
-Installing custom SQL ...
-Installing indexes ...
-Installed 0 object(s) from 0 fixture(s)
-
-# Run development server
-$ ./fabfile/examples/runserver.sh `hostname`:8080
-
-# Run apache server (example centos)
-$ sudo yum install httpd mod_wsgi -y
-
-$ sudo mkdir -p /opt/fabkit/repo
-$ sudo ln -s $HOME/fabkit-repo /opt/fabkit/repo/$USER
-$ sudo chmod 701 $HOME
-$ sudo chown -R apache:apache db.sqlite3
-
-$ sudo cp fabfile/examples/httpd_vhost.conf /etc/httpd/conf.d/
-$ sudo cp fabfile/examples/fabkit.wsgi /opt/fabkit/repo/owner/
-$ sudo vim /etc/httpd/conf.d/
-... change path, and etc..
-$ sudo vim /opt/fabkit/repo/owner/fabkit.wsgi
-... change path, and etc..
-$ sudo service httpd restart
-```
-End to setup webapp.
