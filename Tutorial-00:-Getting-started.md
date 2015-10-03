@@ -1,7 +1,7 @@
 # Getting started
 
 ## Environment
-* Python 2.6, 2.7 (If the environment that works of Fabric, perhaps you can use Fabkit.)
+* Python 2.7 (If the environment that works of Fabric, perhaps you can use Fabkit.)
 * Development environment is Windows 7. And simple test in Cent OS.
 
 ## Setup
