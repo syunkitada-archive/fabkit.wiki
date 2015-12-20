@@ -12,9 +12,6 @@ $ mkdir fabkit-repo && cd fabkit-repo
 # Clone fabkit as fabfile
 $ git clone https://github.com/fabrickit/fabkit.git fabfile
 
-# Copy setting file from examples directory
-$ cp fabfile/examples/fabfile.ini ./
-
 # Install requirement packages
 $ sudo pip install -r fabfile/requirements.txt
 
@@ -41,15 +38,22 @@ $ fab -l
 "/home/owner/fabkit-repo/fablib/__init__.py is created."
 Available commands:
 
-    check    Run task function that begins with check of fabscript.
-    databag  Set key-value to databag, or show value or list.
-    doc      Dump docs, or show doc of task.
-    manage   Run task function that match input pattern of fabscript.
-    node     Load node and cluster from yaml files in node_dir.
-    setup    Run task function that begins with setup of fabscript.
-    test     Test tasks.
+    check      Run task function that begins with check of fabscript.
+    databag    Set key-value to databag, or show value or list.
+    doc        Dump docs, or show doc of task.
+    genconfig  Generate config.
+    manage     Run task function that match input pattern of fabscript.
+    node       Load node and cluster from yaml files in node_dir.
+    runserver  Run web server.
+    setup      Run task function that begins with setup of fabscript.
+    test       Test tasks.
 
+# create fabfile.ini(config file)
+$ fab genconfig:fabfile.ini
+$ cat fabfile.ini
+...
 ```
+
 End to setup.
 
 
