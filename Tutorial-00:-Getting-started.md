@@ -2,12 +2,21 @@
 
 ## Environment
 * Python 2.7 (If the environment that works of Fabric, perhaps you can use Fabkit.)
-* Development environment is Windows 7. And simple test in Cent OS.
+* Development environment is Ubuntu14. And test in Ubuntu14, CentOS7.
 
 ## Setup
 ``` bash
-# Make repository directory for setup.
-$ mkdir fabkit-repo && cd fabkit-repo
+#
+# Prepare repository for workspace.
+#
+# If you already have repository on git remote services (e.g. github), clone repository.
+$ git clone https://github.com/hoge/fabkit-repo.git
+# If you don't have repository, make directory.
+$ mkdir fabkit-repo
+
+#
+#
+cd fabkit-repo
 
 # Clone fabkit as fabfile
 $ git clone https://github.com/fabrickit/fabkit.git fabfile
