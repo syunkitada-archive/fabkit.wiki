@@ -6,19 +6,14 @@
 
 ## Setup
 ``` bash
-#
 # Prepare repository for workspace.
-#
 # If you already have repository on git remote services (e.g. github), clone repository.
 $ git clone https://github.com/hoge/fabkit-repo.git
 # If you don't have repository, make directory.
 $ mkdir fabkit-repo
 
-#
-#
-cd fabkit-repo
-
-# Clone fabkit as fabfile
+# Clone fabkit as fabfile in repository
+$ cd fabkit-repo
 $ git clone https://github.com/fabrickit/fabkit.git fabfile
 
 # Install requirement packages
