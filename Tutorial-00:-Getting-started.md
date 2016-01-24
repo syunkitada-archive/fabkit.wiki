@@ -71,8 +71,6 @@ $ cd fabfile/core/webapp/
 $ ./manage.py syncdb
 Creating tables ...
 
-# Run webserver
-$ fab runserver
-[localhost] Executing task 'runserver'
-(4148) wsgi starting up on http://0.0.0.0:8080/
+# Run webserver for test
+$ ./manage.py runserver
 ...
