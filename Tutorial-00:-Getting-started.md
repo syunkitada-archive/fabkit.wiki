@@ -42,15 +42,16 @@ $ fab -l
 "/home/owner/fabkit-repo/fablib/__init__.py is created."
 Available commands:
 
-    check      Run task function that begins with check of fabscript.
-    databag    Set key-value to databag, or show value or list.
-    doc        Dump docs, or show doc of task.
-    genconfig  Generate config.
-    manage     Run task function that match input pattern of fabscript.
-    node       Load node and cluster from yaml files in node_dir.
-    runserver  Run web server.
-    setup      Run task function that begins with setup of fabscript.
-    test       Test tasks.
+    check        Run task function that begins with check of fabscript.
+    databag      Set key-value to databag, or show value or list.
+    doc          Dump docs, or show doc of task.
+    genconfig    Generate config.
+    manage       Run task function that match input pattern of fabscript.
+    node         Load node and cluster from yaml files in node_dir.
+    runserver    Run fab server. this is not implement.
+    setup        Run task function that begins with setup of fabscript.
+    sync_fablib  Sync fablib.
+    test         Test tasks.
 
 # create fabfile.ini(config file)
 $ fab genconfig:fabfile.ini
