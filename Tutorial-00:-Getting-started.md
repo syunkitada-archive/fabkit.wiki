@@ -27,9 +27,6 @@ $ sudo yum install expect
 # Install expect if ubuntu
 $ sudo apt-get install expect
 
-$ ls
-fabfile/  fabfile.ini
-
 # Run first fab
 # if there are not the required directory, these are automatically created.
 $ fab -l
@@ -57,6 +54,7 @@ Available commands:
 
 # create fabfile.ini(config file)
 $ fab genconfig:fabfile.ini
+# show config file
 $ cat fabfile.ini
 ...
 ```
@@ -70,9 +68,22 @@ This is using Django.
 ``` bash
 # Sync db, and you should create superuser to login webapp.
 $ cd fabfile/core/webapp/
-$ ./manage.py syncdb
+
+# if change database setting
+$ vim web_conf/local_settings.py
+
+# Sync db
+$ /opt/fabkit/bin/python manage.py migrate
 Creating tables ...
 
+# Create super user
+$ /opt/fabkit/bin/python manage.py createsuperuser
+Username (leave blank to use 'owner'): admin
+Email address:
+Password:
+Password (again):
+Superuser created successfully.
+
 # Run webserver for test
-$ ./manage.py runserver
+$ /opt/fabkit/bin/python manage.py runserver
 ...
