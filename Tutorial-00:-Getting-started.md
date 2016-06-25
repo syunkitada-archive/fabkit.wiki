@@ -19,7 +19,10 @@ $ git clone https://github.com/fabrickit/fabkit.git fabfile
 # Install requirement packages
 $ sudo virtualenv /opt/fabkit
 $ sudo /opt/fabkit/bin/pip install -r fabfile/requirements.txt
+
+# Create symbolic link
 $ sudo ln -s /opt/fabkit/bin/fab /usr/bin
+$ sudo ln -s /opt/fabkit/bin/tox /usr/bin
 
 # Install expect if centos
 $ sudo yum install expect
