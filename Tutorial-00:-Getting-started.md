@@ -109,7 +109,7 @@ You can login webapp by user=admin, password=admin.
 ## Setup Agent(experimental option)
 Agent require webapp.
 Run agent at local.
-```
+``` bash
 # Setup rabbitmq
 $ sudo apt-get install rabbitmq-server
 $ sudo service rabbitmq-server start
