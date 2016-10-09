@@ -62,7 +62,7 @@ $ cat fabfile.ini
 End to setup.
 
 
-## Setup WebApp
+## Setup WebApp(option)
 WebApp provide browsing results of setup.  
 This is using Django.
 ``` bash
@@ -103,6 +103,24 @@ $ fab sync_db:all
 # Run webserver for test
 $ /opt/fabkit/bin/python manage.py runserver 0.0.0.0:8080
 ...
+```
+You can login webapp by user=admin, password=admin.
 
-# You can login webapp by user=admin, password=admin.
+## Setup Agent(experimental option)
+Agent require webapp.
+Run agent at local.
+```
+# Setup rabbitmq
+$ sudo apt-get install rabbitmq-server
+$ sudo service rabbitmq-server start
+
+$ sudo nohup fab agent > /tmp/fabagent.log 2>&1 &
+$ sudo nohup fab agent_central > /tmp/fabagent_central.log 2>&1 &
+
+$ fab agent_manager:agent-list
+testcluster
+central: localhost: active
+agent: localhost: active
+
+$ fab agent_manager:agent-setup
 ```
