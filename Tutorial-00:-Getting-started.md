@@ -62,28 +62,47 @@ $ cat fabfile.ini
 End to setup.
 
 
-## Setup WebApp (Option)
+## Setup WebApp
 WebApp provide browsing results of setup.  
 This is using Django.
 ``` bash
-# Sync db, and you should create superuser to login webapp.
-$ cd fabfile/core/webapp/
+# start mysql server
+$ sudo apt-get install mysql-server
+$ sudo service mysql start
+$ mysql -uroot -e "
+CREATE DATABASE IF NOT EXISTS fabkit;
+CREATE DATABASE IF NOT EXISTS fabkit_web;
+GRANT ALL PRIVILEGES ON fabkit.* TO fabkit@localhost IDENTIFIED BY 'fabkit';
+GRANT ALL PRIVILEGES ON fabkit_web.* TO fabkit@localhost IDENTIFIED BY 'fabkit';
+"
 
-# if change database setting
-$ vim web_conf/local_settings.py
+$ cd fabkit-repo
+
+# set database info for agent
+$ vim fabfile.ini
+[database]
+> connection = mysql+pymysql://fabkit:fabkit@localhost:3306/fabkit
+
+# set database info for webapp
+$ cp fabfile/etc/local_settings.py.sample ./local_settings.py
+$ vim local_settings.py
+> DATABASES = {
+>     'default': {
+>         'ENGINE': 'django.db.backends.mysql',
+>         'NAME': 'fabkit_web',
+>         'USER': 'fabkit',
+>         'PASSWORD': 'fabkit',
+>         'HOST': 'localhost',
+>         'PORT': '3306',
+>     }
+> }
 
 # Sync db
-$ /opt/fabkit/bin/python manage.py migrate
-Creating tables ...
-
-# Create super user
-$ /opt/fabkit/bin/python manage.py createsuperuser
-Username (leave blank to use 'owner'): admin
-Email address:
-Password:
-Password (again):
-Superuser created successfully.
+$ fab sync_db:all
 
 # Run webserver for test
-$ /opt/fabkit/bin/python manage.py runserver
+$ /opt/fabkit/bin/python manage.py runserver 0.0.0.0:8080
 ...
+
+# You can login webapp by user=admin, password=admin.
+```
