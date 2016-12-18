@@ -6,11 +6,12 @@
 
 ## Setup
 ``` bash
+$ cd ~
 $ wget https://github.com/fabrickit/fabkit-repo/releases/download/0.1/centos_fabkit-repo.tar.gz
 $ tar xzf centos7_fabkit-repo.tar.gz
 
 $ cd fabkit-repo
-$ sed -i "s/#\!\/tmp\/python27\/bin\/python2.7/#\!\/home\/owner\/fabkit-repo\/.python27\/bin\/python2.7/g" .python27/bin/*
+$ sed -i "s/#\!\/tmp\/python27\/bin\/python2.7/#\!\/home\/`whoami`\/fabkit-repo\/.python27\/bin\/python2.7/g" .python27/bin/*
 
 # Install expect if centos
 $ sudo yum install expect
