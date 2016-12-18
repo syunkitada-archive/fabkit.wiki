@@ -6,20 +6,11 @@
 
 ## Setup
 ``` bash
-# Prepare repository for workspace.
-# If you already have repository on git remote services (e.g. github), clone repository.
-$ git clone https://github.com/hoge/fabkit-repo.git
-# If you don't have repository, make directory.
-$ mkdir fabkit-repo
+$ wget https://github.com/fabrickit/fabkit-repo/releases/download/0.1/centos_fabkit-repo.tar.gz
+$ tar xzf centos7_fabkit-repo.tar.gz
 
-# Clone fabkit as fabfile in repository
 $ cd fabkit-repo
-$ git clone https://github.com/fabrickit/fabkit.git fabfile
-
-# Install requirement packages
-$ sudo virtualenv /opt/fabkit
-$ sudo /opt/fabkit/bin/pip install -r fabfile/requirements.txt
-$ sudo ln -s /opt/fabkit/bin/fab /usr/bin
+$ sed -i "s/#\!\/tmp\/python27\/bin\/python2.7/#\!\/home\/owner\/fabkit-repo\/.python27\/bin\/python2.7/g" .python27/bin/*
 
 # Install expect if centos
 $ sudo yum install expect
@@ -27,48 +18,43 @@ $ sudo yum install expect
 # Install expect if ubuntu
 $ sudo apt-get install expect
 
-# Run first fab
-# if there are not the required directory, these are automatically created.
+$ alias fab=~/fabkit-repo/.python27/bin/fab
+
 $ fab -l
-"/home/owner/fabkit-repo/storage" is created.
-"/home/owner/fabkit-repo/databag" is created.
-"/home/owner/fabkit-repo/storage/log" is created.
-"/home/owner/fabkit-repo/storage/tmp" is created.
-"/home/owner/fabkit-repo/nodes" is created.
-"/home/owner/fabkit-repo/fabscript" is created.
-"/home/owner/fabkit-repo/fabscript/__init__.py is created."
-"/home/owner/fabkit-repo/fablib" is created.
-"/home/owner/fabkit-repo/fablib/__init__.py is created."
 Available commands:
 
-    check        Run task function that begins with check of fabscript.
-    databag      Set key-value to databag, or show value or list.
-    doc          Dump docs, or show doc of task.
-    genconfig    Generate config.
-    manage       Run task function that match input pattern of fabscript.
-    node         Load node and cluster from yaml files in node_dir.
-    runserver    Run fab server. this is not implement.
-    setup        Run task function that begins with setup of fabscript.
-    sync_fablib  Sync fablib.
-    test         Test tasks.
-
-# create fabfile.ini(config file)
-$ fab genconfig:fabfile.ini
-# show config file
-$ cat fabfile.ini
-...
+    agent          Run agent.
+    agent_central  Run agent central.
+    agent_manager  agent manager.
+    check          Run task function that begins with check of fabscript.
+    client         Download fabric-repo from swift, and run $ fab setup:local.
+    databag        Set key-value to databag, or show value or list.
+    doc            Dump docs, or show doc of task.
+    genconfig      Generate config.
+    job            Start Job.
+    manage         Run task function that match input pattern of fabscript.
+    node           Load node and cluster from yaml files in node_dir.
+    runserver      Run fab server. this is not implement.
+    setup          Run task function that begins with setup of fabscript.
+    sync_db        Sync db.
+    sync_fablib    Sync fablib.
+    test           Test tasks.
 ```
-
 End to setup.
-
 
 ## Setup WebApp(option)
 WebApp provide browsing results of setup.  
 This is using Django.
+
 ``` bash
-# start mysql server
+# install mysql for centos7
+sudo yum install mariadb-server
+sudo systemctl start mariadb
+
+# install mysql for ubuntu
 $ sudo apt-get install mysql-server
 $ sudo service mysql start
+
 $ mysql -uroot -e "
 CREATE DATABASE IF NOT EXISTS fabkit;
 CREATE DATABASE IF NOT EXISTS fabkit_web;
@@ -78,27 +64,11 @@ GRANT ALL PRIVILEGES ON fabkit_web.* TO fabkit@localhost IDENTIFIED BY 'fabkit';
 
 $ cd fabkit-repo
 
-# set database info for agent
-$ vim fabfile.ini
-[database]
-> connection = mysql+pymysql://fabkit:fabkit@localhost:3306/fabkit
-
-# set database info for webapp
-$ cp fabfile/etc/local_settings.py.sample ./local_settings.py
-$ vim local_settings.py
-> DATABASES = {
->     'default': {
->         'ENGINE': 'django.db.backends.mysql',
->         'NAME': 'fabkit_web',
->         'USER': 'fabkit',
->         'PASSWORD': 'fabkit',
->         'HOST': 'localhost',
->         'PORT': '3306',
->     }
-> }
+# setting connection
+grep '^connection = ' fabfile.ini || sed -i '/\[database\]/a connection = mysql+pymysql://fabkit:fabkit@localhost:3306/fabkit' fabfile.ini
 
 # Sync db
-$ fab sync_db:all
+$ fab sync_db
 
 # Run webserver for test
 $ /opt/fabkit/bin/python manage.py runserver 0.0.0.0:8080
