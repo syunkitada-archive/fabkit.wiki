@@ -2,7 +2,7 @@ This section describe fablib.
 
 fablib is libraly for fabscript.
 
-## Create helloworld fablit.
+## Create helloworld fablit
 ```
 $ cd fabkit-repo/fablib
 
