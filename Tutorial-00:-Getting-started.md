@@ -7,9 +7,13 @@
 ## Setup by manual
 ``` bash
 # Install expect if centos
-$ sudo yum install expect
+$ sudo yum install expect easy_install git
 # Install expect if ubuntu
-$ sudo apt-get install expect
+$ sudo apt-get install expect git
+
+# Install pip, and virtualenv
+$ sudo easy_install pip; \
+sudo pip install virtualenv;
 
 $ mkdir fabkit-repo; \
 cd fabkit-repo; \
