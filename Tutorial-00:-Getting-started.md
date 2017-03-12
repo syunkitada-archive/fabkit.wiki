@@ -4,8 +4,13 @@
 * Python 2.7 (If the environment that works of Fabric, perhaps you can use Fabkit.)
 * Development environment is Ubuntu14. And test in Ubuntu14, CentOS7.
 
-## Setup
+## Setup by manual
 ``` bash
+# Install expect if centos
+$ sudo yum install expect
+# Install expect if ubuntu
+$ sudo apt-get install expect
+
 $ mkdir fabkit-repo; \
 cd fabkit-repo; \
 git clone https://github.com/fabrickit/fabkit.git fabfile; \
@@ -33,56 +38,29 @@ Available commands:
     test           Test fabkit or fablib.
 ```
 
-## Setup by tar
+## Setup from tar
 ``` bash
-$ cd ~
 $ wget https://github.com/fabrickit/fabkit-repo/releases/download/0.1/centos_fabkit-repo.tar.gz
 $ tar xzf centos7_fabkit-repo.tar.gz
 
 $ cd fabkit-repo
 $ sed -i "s/#\!\/tmp\/python27\/bin\/python2.7/#\!\/home\/`whoami`\/fabkit-repo\/.python27\/bin\/python2.7/g" .python27/bin/*
 
-# Install expect if centos
-$ sudo yum install expect
-
-# Install expect if ubuntu
-$ sudo apt-get install expect
-
 $ alias fab=~/fabkit-repo/.python27/bin/fab
-
-$ fab -l
-Available commands:
-
-    agent          Run agent.
-    agent_central  Run agent central.
-    agent_manager  agent manager.
-    check          Run task function that begins with check of fabscript.
-    client         Download fabric-repo from swift, and run $ fab setup:local.
-    databag        Set key-value to databag, or show value or list.
-    doc            Dump docs, or show doc of task.
-    genconfig      Generate config.
-    job            Start Job.
-    manage         Run task function that match input pattern of fabscript.
-    node           Load node and cluster from yaml files in node_dir.
-    runserver      Run fab server. this is not implement.
-    setup          Run task function that begins with setup of fabscript.
-    sync_db        Sync db.
-    sync_fablib    Sync fablib.
-    test           Test tasks.
 ```
 End to setup.
 
 ## Setup WebApp(option)
 WebApp provide browsing results of setup.  
-This is using Django. And node.
+This is using node, mysql, and Django.
 
-Setup node.
+### Setup node and npm.
 ``` bash
-$ sudo yum install npm
-$ apt-get install npm
+$ sudo yum install nodejs npm
+$ apt-get install nodejs npm
 ```
 
-Before setup mysql.
+### Setup mysql.
 ``` bash
 # install mysql for centos7
 sudo yum install mariadb-server
@@ -108,7 +86,7 @@ grep '^connection = ' fabfile.ini || sed -i '/\[database\]/a connection = mysql+
 $ fab sync_db
 ```
 
-Setup webapp.
+### Setup webapp.
 ``` bash
 $ cp fabfile/etc/local_settings.py.sample conf/local_settings.py
 
