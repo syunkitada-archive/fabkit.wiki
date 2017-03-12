@@ -68,6 +68,9 @@ $ sudo yum install nodejs npm
 
 # If Ubuntu
 $ apt-get install nodejs npm
+
+# Install npm packages
+$ sudo npm install -g coffee-script grunt-cli
 ```
 
 ### Setup mysql.
