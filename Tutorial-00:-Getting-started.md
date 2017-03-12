@@ -6,10 +6,11 @@
 
 ## Setup by manual
 ``` bash
-# Install expect if centos
-$ sudo yum install expect easy_install git
-# Install expect if ubuntu
-$ sudo apt-get install expect git
+# Install expect if Centos
+$ sudo yum install -y expect easy_install git gcc python-devel openssl-devel
+
+# Install expect if Ubuntu
+$ sudo apt-get install -y expect git
 
 # Install pip, and virtualenv
 $ sudo easy_install pip; \
@@ -20,7 +21,8 @@ cd fabkit-repo; \
 git clone https://github.com/fabrickit/fabkit.git fabfile; \
 sudo virtualenv /opt/fabkit; \
 sudo /opt/fabkit/bin/pip install -r fabfile/requirements.txt; \
-fab genconfig; \
+sudo ln /opt/fabkit/bin/fab /usr/bin/; \
+fab genconfig:fabfile.ini; \
 fab -l;
 Available commands:
 
@@ -42,7 +44,7 @@ Available commands:
     test           Test fabkit or fablib.
 ```
 
-## Setup from tar
+## Setup from tar(experimental)
 ``` bash
 $ wget https://github.com/fabrickit/fabkit-repo/releases/download/0.1/centos_fabkit-repo.tar.gz
 $ tar xzf centos7_fabkit-repo.tar.gz
@@ -60,7 +62,11 @@ This is using node, mysql, and Django.
 
 ### Setup node and npm.
 ``` bash
+# If Centos
+$ sudo yum install epel-release
 $ sudo yum install nodejs npm
+
+# If Ubuntu
 $ apt-get install nodejs npm
 ```
 
