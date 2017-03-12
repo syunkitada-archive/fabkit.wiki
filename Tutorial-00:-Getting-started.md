@@ -6,6 +6,35 @@
 
 ## Setup
 ``` bash
+$ mkdir fabkit-repo; \
+cd fabkit-repo; \
+git clone https://github.com/fabrickit/fabkit.git fabfile; \
+sudo virtualenv /opt/fabkit; \
+sudo /opt/fabkit/bin/pip install -r fabfile/requirements.txt; \
+fab genconfig; \
+fab -l;
+Available commands:
+
+    agent          Run agent.
+    agent_central  Run agent central.
+    agent_manager  agent manager.
+    check          Run task function that begins with check of fabscript.
+    client         Download fabric-repo from swift, and run $ fab setup:local.
+    databag        Set key-value to databag, or show value or list.
+    doc            Dump docs, or show doc of task.
+    genconfig      Generate config.
+    job            Start Job.
+    manage         Run task function that match input pattern of fabscript.
+    node           Load node and cluster from yaml files in node_dir.
+    runserver      Run fab server. this is not implement.
+    setup          Run task function that begins with setup of fabscript.
+    sync_db        Sync db.
+    sync_fablib    Sync fablib.
+    test           Test fabkit or fablib.
+```
+
+## Setup by tar
+``` bash
 $ cd ~
 $ wget https://github.com/fabrickit/fabkit-repo/releases/download/0.1/centos_fabkit-repo.tar.gz
 $ tar xzf centos7_fabkit-repo.tar.gz
@@ -45,8 +74,15 @@ End to setup.
 
 ## Setup WebApp(option)
 WebApp provide browsing results of setup.  
-This is using Django.
+This is using Django. And node.
 
+Setup node.
+``` bash
+$ sudo yum install npm
+$ apt-get install npm
+```
+
+Before setup mysql.
 ``` bash
 # install mysql for centos7
 sudo yum install mariadb-server
@@ -70,9 +106,14 @@ grep '^connection = ' fabfile.ini || sed -i '/\[database\]/a connection = mysql+
 
 # Sync db
 $ fab sync_db
+```
+
+Setup webapp.
+``` bash
+$ cp fabfile/etc/local_settings.py.sample conf/local_settings.py
 
 # Run webserver for test
-$ /opt/fabkit/bin/python manage.py runserver 0.0.0.0:8080
+$ fab runserver
 ...
 ```
 You can login webapp by user=admin, password=admin.
