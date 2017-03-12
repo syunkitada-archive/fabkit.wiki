@@ -73,11 +73,11 @@ $ apt-get install nodejs npm
 ### Setup mysql.
 ``` bash
 # install mysql for centos7
-sudo yum install mariadb-server
-sudo systemctl start mariadb
+$ sudo yum install -y mariadb-server
+$ sudo systemctl start mariadb
 
 # install mysql for ubuntu
-$ sudo apt-get install mysql-server
+$ sudo apt-get install -y mysql-server
 $ sudo service mysql start
 
 $ mysql -uroot -e "
@@ -90,7 +90,9 @@ GRANT ALL PRIVILEGES ON fabkit_web.* TO fabkit@localhost IDENTIFIED BY 'fabkit';
 $ cd fabkit-repo
 
 # setting connection
-grep '^connection = ' fabfile.ini || sed -i '/\[database\]/a connection = mysql+pymysql://fabkit:fabkit@localhost:3306/fabkit' fabfile.ini
+$ grep '^connection = ' fabfile.ini || sed -i '/\[database\]/a connection = mysql+pymysql://fabkit:fabkit@localhost:3306/fabkit' fabfile.ini
+
+$ cp fabfile/etc/local_settings.py.sample conf/local_settings.py
 
 # Sync db
 $ fab sync_db
@@ -98,8 +100,6 @@ $ fab sync_db
 
 ### Setup webapp.
 ``` bash
-$ cp fabfile/etc/local_settings.py.sample conf/local_settings.py
-
 # Run webserver for test
 $ fab runserver
 ...
